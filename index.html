@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- 1. Struktur HTML: Menggunakan html, head, title, body -->
+    <title>BiteBites — Soft Bakery, Pasta & Coffee Latte</title>
+
+    <!-- CSS Internal: Palet Soft Latte, Creamy Pasta, Baked Cookies & Cocoa Brownies -->
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #FBF7F0; /* Creamy Pasta / Oat Milk */
+            color: #513930; /* Soft Cocoa Brownies */
+            line-height: 1.6;
+        }
+
+        /* Topbar & Navigasi */
+        header {
+            background-color: #EADAC8; /* Soft Coffee Latte */
+            color: #5C433B;
+            padding: 16px 32px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 1px solid #DFCBB7;
+        }
+        .brand {
+            font-size: 22px;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+            color: #6B4E45;
+        }
+        nav a {
+            color: #5C433B;
+            text-decoration: none;
+            margin: 0 10px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        nav a:hover {
+            color: #B87344;
+        }
+        .btn-top {
+            background-color: #D49B6A; /* Baked Cookies Caramel */
+            color: #ffffff;
+            padding: 8px 18px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        .btn-top:hover {
+            background-color: #C28654;
+        }
+
+        /* Hero Section Soft */
+        .hero {
+            background-color: #F2E5D5; /* Warm Milk Tea */
+            color: #5C433B;
+            padding: 40px 32px 60px 32px;
+            border-bottom-left-radius: 36px;
+            border-bottom-right-radius: 36px;
+        }
+        .hero-inner {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 28px;
+        }
+        .hero-text {
+            flex: 1 1 380px;
+        }
+        .hero-text h1 {
+            font-size: 38px;
+            line-height: 1.15;
+            margin: 0 0 14px 0;
+            color: #4E362F;
+        }
+        .hero-text p {
+            color: #785B51;
+            margin-bottom: 22px;
+        }
+        .btn-cta {
+            display: inline-block;
+            background-color: #D49B6A;
+            color: #ffffff;
+            padding: 12px 24px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .btn-cta:hover {
+            background-color: #C28654;
+        }
+        .hero-visual {
+            flex: 1 1 300px;
+            text-align: center;
+        }
+        .hero-visual img {
+            border-radius: 22px;
+            border: 4px solid #FFFFFF;
+            box-shadow: 0 6px 18px rgba(107, 78, 69, 0.12);
+            max-width: 100%;
+        }
+
+        /* Konten Utama */
+        .wrapper {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+        .card {
+            background: #FFFFFF;
+            border-radius: 18px;
+            padding: 26px;
+            margin-bottom: 24px;
+            border: 1px solid #EFE4D6;
+            box-shadow: 0 4px 16px rgba(107, 78, 69, 0.05);
+        }
+        h2 {
+            color: #5C433B;
+            margin-top: 0;
+            font-size: 24px;
+        }
+        h3 {
+            color: #B87344;
+            margin-bottom: 8px;
+        }
+        mark {
+            background-color: #F7DFB9; /* Soft Butter Cookie */
+            color: #5C433B;
+            padding: 2px 7px;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+
+        /* Tabel Menu */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 14px;
+        }
+        th, td {
+            border: 1px solid #EFE4D6;
+            padding: 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #A67B68; /* Soft Muted Brownies */
+            color: #FFFDF9;
+        }
+        td img {
+            border-radius: 12px;
+            display: block;
+        }
+
+        /* Formulir */
+        .field {
+            margin-bottom: 14px;
+        }
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 6px;
+            font-size: 14px;
+            color: #5C433B;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #DFCBB7;
+            border-radius: 10px;
+            font-family: inherit;
+            background-color: #FCF9F4;
+            color: #5C433B;
+            box-sizing: border-box;
+        }
+        button {
+            background-color: #D49B6A;
+            color: #ffffff;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #C28654;
+        }
+
+        footer {
+            background-color: #EADAC8;
+            color: #5C433B;
+            text-align: center;
+            padding: 20px;
+            font-size: 14px;
+            border-top: 1px solid #DFCBB7;
+        }
+        footer a {
+            color: #A65E32;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 5. Komentar: Bagian header & navigasi BiteBites -->
+    <header>
+        <div class="brand">BiteBites</div>
+        <!-- 6. Link: Menggunakan tag <a> -->
+        <nav>
+            <a href="#About Us">About Us</a>
+            <a href="#Our menu">Menu</a>
+            <a href="#Our Story">Our Story</a>
+            <a href="#order">Order</a>
+        </nav>
+        <a href="#order" class="btn-top">Order Here</a>
+    </header>
+
+    <!-- Bagian Hero Utama -->
+    <section class="hero">
+        <div class="hero-inner">
+            <div class="hero-text">
+                <!-- 2. Heading: Menggunakan h1 sampai h3 -->
+                <h1>Sweet bites &amp; cozy sips for your mood.</h1>
+                <p>
+                    Lagi pengen yang manis, gurih, butuh coffee latte, atau pengen <span style="font-weight:bold;">matcha</span> yang earthy? Di <strong>BiteBites</strong> semuanya ready dibikin fresh biar harimu makin on point.
+                </p>
+                <a href="#menu" class="btn-cta">Here's the menu</a>
+            </div>
+            <div class="hero-visual">
+                <!-- 7. Gambar: Menggunakan tag <img> -->
+                <img src="gambar/logo.jpeg" alt="Koleksi Brownies, Cookies, Pasta, coffe latte, and matcha BiteBites">
+            </div>
+        </div>
+    </section>
+
+    <div class="wrapper">
+
+        <!-- Bagian Cerita / Vibe Toko -->
+        <section id="vibe" class="card">
+            <h2>Why everyone choose BiteBites?</h2>
+            <!-- 3. Paragraf (<p>) & 4. Formatting teks (b, strong, i, em, u, mark) -->
+            <p>
+                <b>BiteBites</b> lahir buat nemenin <i>chill time</i>, nugas, sampai nongkrong santai bareng teman kalian. 
+                Kita pakai bahan pilihan yang <strong>fresh tiap batch</strong> dan <em>nggak pelit topping</em>, mulai dari cokelat, pasta creamy, kopi, sampai bubuk matcha.
+                Ada <u>promo bundling hemat tiap Jumat</u>, plus pakai kode <mark>BITEFIRST</mark> buat dapetin potongan harga di orderan pertamamu!
+            </p>
+
+            <h3>Hal Seru di BiteBites</h3>
+            <!-- 8. List: Menggunakan ul, ol, li -->
+            <p><b>Alasan pelanggan sering repeat order:</b></p>
+            <ul>
+                <li>Brownies fudgy nyoklat banget, cookiesnya chewy di dalam &amp; crisp di pinggir.</li>
+                <li>Pasta creamy gurihnya pas, nggak bikin eneg.</li>
+                <li>Coffee latte balance antara espresso dan susu, cocok buat daily coffee.</li>
+                <li>Matcha latte nya creamy-earthy yang nggak langu </li>
+            </ul>
+
+            <p><b>Cara order:</b></p>
+            <ol>
+                <li>Cek katalog menu favoritmu di bawah.</li>
+                <li>Isi form order sesuai menu &amp; jumlah yang kamu mau.</li>
+                <li>Klik tombol kirim dan tunggu pesananmu confirm.</li>
+            </ol>
+        </section>
+
+        <!-- Bagian Tabel Menu -->
+        <section id="menu" class="card">
+            <h2>Menu BiteBites</h2>
+            <p>Pilih comfort food &amp; drink favoritmu hari ini:</p>
+
+            <!-- 9. Tabel: Menggunakan table, tr, th, td -->
+            <table>
+                <tr>
+                    <th>Foto</th>
+                    <th>Menu</th>
+                    <th>Vibe &amp; Detail</th>
+                    <th>Harga</th>
+                </tr>
+                <tr>
+                    <td><img src="gambar/fudgy brownies.jpg" alt="Fudgy Brownies" width="70" height="50"></td>
+                    <td><b>Fudgy Choco Brownies</b></td>
+                    <td>Shiny crust, nyoklat pekat, taburan choco chips</td>
+                    <td>Rp 20.000</td>
+                </tr>
+                <tr>
+                    <td><img src="gambar/soft cookies.jpg" alt="Soft Cookies" width="70" height="50"></td>
+                    <td><b>Soft Cookies</b></td>
+                    <td>Soft baked, dark choco chunks, hint of sea salt</td>
+                    <td>Rp 15.000</td>
+                </tr>
+                <tr>
+                    <td><img src="gambar/creamy pasta.jpg" alt="Creamy Pasta" width="70" height="50"></td>
+                    <td><b>Chicken Katsu Creamy Pasta</b></td>
+                    <td>Saus creamy gurih, smoked beef, taburan parmesan</td>
+                    <td>Rp 55.000</td>
+                </tr>
+                <tr>
+                    <td><img src="gambar/coffe latte.jpg" alt="Coffee Latte" width="70" height="70"></td>
+                    <td><b>Coffee Latte</b></td>
+                    <td>Double shot espresso, fresh milk or almond milk, gula aren</td>
+                    <td>Rp 24.000</td>
+                </tr>
+                <tr>
+                    <td><img src="gambar/matcha latte.jpg" alt="Creamy Matcha Latte" width="70" height="70"></td>
+                    <td><b>Creamy Ceremonial Matcha Latte</b></td>
+                    <td>Matcha earthy &amp; smooth, fresh milk, cold foam manis</td>
+                    <td>Rp 26.000</td>
+                </tr>
+            </table>
+        </section>
+
+        <!-- Bagian Video & Audio -->
+        <section id="media" class="card">
+            <h2>Cuplikan &amp; Audio Mood</h2>
+
+            <h3>Video Singkat</h3>
+            <p>Sekilas cuplikan konten seru ala BiteBites:</p>
+            <!-- 11. Video: Menggunakan video dan source -->
+            <video width="460" controls>
+                <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+                Browser kamu belum support video HTML5 nih.
+            </video>
+
+            <h3>Audio Jingle / Vibe</h3>
+            <p>Play dulu audionya biar makin dapet suasananya:</p>
+            <!-- 12. Audio: Menggunakan audio dan source -->
+            <audio controls>
+                <source src="https://www.w3schools.com/html/horse.mp3" type="audio/mpeg">
+                Browser kamu belum support audio HTML5 nih.
+            </audio>
+        </section>
+
+        <!-- Bagian Formulir Pemesanan -->
+        <section id="order" class="card">
+            <h2>Form Order BiteBites</h2>
+            <p>Tulis pesananmu di sini, gampang kok:</p>
+
+            <!-- 10. Formulir: Menggunakan form, input, textarea, select, button -->
+            <form action="#" method="post">
+                <div class="field">
+                    <label for="nama">Nama</label>
+                    <input type="text" id="nama" name="nama" placeholder="Tulis nama panggilan atau lengkapmu" required>
+                    <div class="field">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" placeholder="kamu@email.com" required>
+                </div>
+                <div class="field">
+                    <label for="menu-pilihan">Mau Pesan Apa?</label>
+                    <select id="menu-pilihan" name="menu-pilihan">
+                        <option value="brownies">Fudgy Choco Brownies - Rp 28.000</option>
+                        <option value="cookies">Chunky Sea Salt Cookies - Rp 22.000</option>
+                        <option value="pasta">Creamy Garlic Truffle Pasta - Rp 35.000</option>
+                        <option value="latte">Iced Brown Sugar Coffee Latte - Rp 24.000</option>
+                        <option value="matcha">Creamy Ceremonial Matcha Latte - Rp 26.000</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="qty">Jumlah</label>
+                    <input type="number" id="qty" name="qty" min="1" max="30" value="1">
+                </div>
+
+                <div class="field">
+                    <label for="catatan">Alamat &amp; Request Tambahan</label>
+                    <textarea id="catatan" name="catatan" rows="3" placeholder="Contoh: Less ice buat latte-nya, kirim ke Jl. Melati No. 12..."></textarea>
+                </div>
+
+                <button type="submit">Send</button>
+            </form>
+        </section>
+
+    </div>
+    <footer>
+        <p>&copy; 2026 BiteBites |</p>
+    </footer>
+
+</body>
+</html>
